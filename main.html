@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Lamamaroma Italian Restaurant</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-overlay {
+        background: linear-gradient(135deg, rgba(0, 100, 0, 0.7) 0%, rgba(255, 0, 0, 0.6) 100%);     
+       }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+        .gallery-overlay {
+    background: linear-gradient(to top, rgba(255, 0, 0, 0.8) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(4, 180, 4, 0.2) 100%);     
+            transition: all 0.4s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #006400 !important; 
+    box-shadow: 0 0 0 3px rgba(0, 128, 0, 0.2) !important;
+         }
+        .btn-primary {
+    background: linear-gradient(to right, #adaead 0%, #efeded 100%); 
+    opacity:0.9;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+    background: linear-gradient(to right, #228B22 0%, #ff6347 100%); 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 74, 105, 0.2);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+                color: #006400;
+
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to right, #16be54 0%, #4de480 100%);
+            bottom: -10px;
+            left: 20%;
+            border-radius: 3px;
+        }
+        .nav-scroll {
+            background: rgba(180, 232, 220, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .nav-scroll .text-2xl {
+            color: #1f552a;
+        }
+        .nav-scroll a {
+            color: #173925;
+        }
+        .nav-scroll a:hover {
+            color: #2a6c3f;
+        }
+        /* Full-screen mobile menu overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(184, 246, 229, 0.95); /* Semi-transparent white */
+            z-index: 60; /* Above navbar, below hero video */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, pointer-events 0.3s ease;
+        }
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .mobile-menu-overlay a {
+            color: #1da259;
+            font-size: 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .mobile-menu-overlay a:hover {
+            color: #17844a;
+        }
+        .mobile-menu-close {
+            position: absolute;
+            top: 4rem;
+            right: 4rem;
+            font-size: 3rem;
+            color: #215539;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 70;
+        }
+        .mobile-menu-close:hover {
+            color: #2c6a2e;
+        }
+      
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full bg-transparent text-white z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Replace text with logo image -->
+            <div>
+                <!-- <img src="images/logo.png" alt="Praia da Coelha Logo" class="h-14 w-auto"> -->
+            </div>
+            <div class="hidden md:flex space-x-8" id="desktopMenu">
+                <a href="#" class="hover:text-[#a8e6cf] transition">Home</a>
+                <a href="#about" class="hover:text-[#a8e6cf] transition">About</a>
+                <a href="#gallery" class="hover:text-[#a8e6cf] transition">Gallery</a>
+                
+                <a href="#contact" class="hover:text-[#a8e6cf] transition">Contact</a>
+                <a href="menu.html" class="hover:text-[#a8e6cf] transition font-bold">Menu</a>
+            </div>
+            <button id="mobileMenuBtn" class="md:hidden focus:outline-none">
+                <i id="mobileMenuIcon" data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Full-screen Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay">
+        <a href="#" class="mobile-menu-link">Home</a>
+        <a href="#about" class="mobile-menu-link">About</a>
+        <a href="#gallery" class="mobile-menu-link">Gallery</a>
+      
+        <a href="#contact" class="mobile-menu-link">Contact</a>
+        <a href="menu.html" class="mobile-menu-link font-bold">Menu</a>
+        <button id="closeMobileMenu" class="mobile-menu-close">&times;</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center bg-black">
+        <img 
+            id="heroVideo"
+            class="absolute inset-0 w-full h-full object-cover"
+            src="images/1758621.jpeg"
+            autoplay
+            muted
+            playsinline
+            loop
+            preload="auto"
+            poster="img/video-poster.webp"
+        ></img>
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="container mx-auto px-6 z-10 text-center text-white" data-aos="fade-up">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">LAMAMAROMA</h1>
+            <p class="text-xl md:text-2xl mb-8">Authentic Italian Resturant</p>
+            <a href="#contact" class="btn-primary text-white px-8 py-3 rounded-full text-lg font-semibold inline-block">Book a Table</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24  relative overflow-hidden">
+        <!-- Decorative SVG blob left -->
+        <svg class="absolute left-0 top-0 w-64 h-64 opacity-30 -z-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#4ba291" d="M44.8,-67.7C57.7,-59.6,67.9,-48.2,74.2,-34.9C80.5,-21.6,82.9,-6.5,80.2,7.7C77.6,21.9,69.9,35.2,59.1,46.2C48.3,57.2,34.4,65.9,19.2,70.2C4,74.5,-12.5,74.4,-28.2,69.2C-43.9,64,-58.7,53.7,-66.9,39.9C-75.1,26.1,-76.7,8.7,-74.2,-7.6C-71.7,-23.9,-65.1,-39.1,-54.8,-48.7C-44.5,-58.3,-30.5,-62.3,-16.1,-67.2C-1.7,-72.1,13.1,-77.8,27.7,-76.2C42.3,-74.6,57.7,-65.8,44.8,-67.7Z" transform="translate(100 100)" />
+        </svg>
+        <!-- Decorative SVG blob right -->
+        <svg class="absolute right-0 bottom-0 w-64 h-64 opacity-20 -z-10" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#f" d="M44.8,-67.7C57.7,-59.6,67.9,-48.2,74.2,-34.9C80.5,-21.6,82.9,-6.5,80.2,7.7C77.6,21.9,69.9,35.2,59.1,46.2C48.3,57.2,34.4,65.9,19.2,70.2C4,74.5,-12.5,74.4,-28.2,69.2C-43.9,64,-58.7,53.7,-66.9,39.9C-75.1,26.1,-76.7,8.7,-74.2,-7.6C-71.7,-23.9,-65.1,-39.1,-54.8,-48.7C-44.5,-58.3,-30.5,-62.3,-16.1,-67.2C-1.7,-72.1,13.1,-77.8,27.7,-76.2C42.3,-74.6,57.7,-65.8,44.8,-67.7Z" transform="translate(100 100)" />
+        </svg>
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-black section-title relative z-10">Our Story</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Left: Image collage -->
+                <div class="md:w-1/2 flex flex-col gap-8" data-aos="fade-right">
+                    <div class="flex gap-6">
+                        <img src="images/la-mamaroma (1).jpg" alt="Restaurant View" class="rounded-2xl shadow-xl w-2/3 h-80 object-cover border-4 border-white">
+                        <img src="images/la-mamaroma (2).jpg" alt="Dish" class="rounded-2xl shadow-lg w-1/3 h-56 object-cover border-4 border-white mt-10">
+                    </div>
+                    <div class="flex gap-6">
+                        <img src="images/la-mamaroma (3).jpg" alt="Interior" class="rounded-2xl shadow-lg w-1/3 h-44 object-cover border-4 border-white">
+                        <img src="images/la-mamaroma (4).jpg" alt="Seafood" class="rounded-2xl shadow-xl w-2/3 h-56 object-cover border-4 border-white">
+                    </div>
+                </div>
+                <!-- Right: Text with highlight and quote -->
+                <div class="md:w-1/2 bg-white/80 rounded-2xl shadow-2xl p-10 relative z-10" data-aos="fade-left" style="background: linear-gradient(135deg, #d4f4d4 0%, #ffffff 100%); color: #d3e9d8;">
+                    <h3 class="text-2xl font-bold mb-4 text-black"> La Mamaroma, Aveiro's iconic restaurant</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        <span class="inline-block bg-[#eafaf6] px-2 py-1 rounded text-[eafaf6] font-semibold">Founded in 1996</span>,
+La Mamaroma, Aveiro's iconic restaurant, has been revamped, and the differences are noticeable. With a refined connection to Italian cuisine, the menu has gained new dishes, 
+without abandoning what has always been the house's great specialty: steak on a hot stone.                    </p>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+A former regular customer of the restaurant, the challenge came from Thiago Capela, now one of the new owners of the establishment. </p>
+                    <blockquote class="border-l-4 border-[#3b95c4] pl-4 italic text-black mb-4">
+Upon learning that the previous owners wanted to sell it, he spoke with Miguel, who felt the project had potential. "It was a landmark in Aveiro, 
+with dishes that aren't made anywhere else," he argued.                  </blockquote>
+                    <div class="flex items-center gap-4 mt-6">
+                        <img src="images/images.png" alt="Praia do Coelha Logo" class="h-12 w-12 rounded-full border-2 border-[1f552a] bg-white shadow">
+                        <span class="font-semibold text-[1f552a]">La Mamaroma Team</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-[black] section-title">Gallery</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg aspect-square" data-aos="zoom-in">
+                    <img src="images/pizza.jpg" alt="Restaurant Dish" class="w-full h-full object-cover transition duration-500 transform hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center opacity-0">
+                        <p class="text-white text-xl font-bold"></p>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg aspect-square" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/sangria.jpg" alt="Restaurant Interior" class="w-full h-full object-cover transition duration-500 transform hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center opacity-0">
+                        <p class="text-white text-xl font-bold"></p>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg aspect-square" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/para-iniciar-o-nosso.jpg" alt="Restaurant Dish" class="w-full h-full object-cover transition duration-500 transform hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center opacity-0">
+                        <p class="text-white text-xl font-bold"></p>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg aspect-square" data-aos="zoom-in">
+                    <img src="images/a-nossa-cozinha.jpg" alt="Beach View" class="w-full h-full object-cover transition duration-500 transform hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center opacity-0">
+                        <p class="text-white text-xl font-bold"></p>
+                    </div>
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg aspect-square" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="images/o-nosso-famoso-naco-na.jpg" alt="Restaurant Dish" class="w-full h-full object-cover transition duration-500 transform hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center opacity-0">
+                        <p class="text-white text-xl font-bold"></p>
+                    </div>
+                </div>
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item relative overflow-hidden rounded-xl shadow-lg aspect-square" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="images/spaghetti-de-alho-e-gambas.jpg" alt="Restaurant Dish" class="w-full h-full object-cover transition duration-500 transform hover:scale-110">
+                    <div class="gallery-overlay absolute inset-0 flex items-center justify-center opacity-0">
+                        <p class="text-white text-xl font-bold"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beach Section -->
+<section id="beach" class="py-20" style="background: linear-gradient(135deg, #d4f4d4 0%, #ffffff 100%); color: #1f552a;">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16 section-title" style="color: #1f552a;">Pizzaria</h2>
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                <img src="images/o-nosso-forno-a-lenha.jpg" alt="Wood-Fired Oven" 
+                     class="rounded-lg shadow-xl w-4/5 md:w-full mx-auto transform transition duration-700 hover:scale-105">
+            </div>
+            <div class="md:w-1/2 md:pl-10" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-4" style="color: #1f552a;">The Wood-Fired Oven</h3>
+                <p class="mb-4">The wood-fired oven is new and considered a central element by the owners. After all, it's where the most memorable dishes come from. The garlic bread with cheese, the pizzas, and the cuts of meat (flank or fillet) are unmissable. From the kitchen comes the tagliatelle Mamaroma (prawns, bacon, pine nuts, and cream) and the penne primavera (bacon, leek, carrot, and cream au gratin in a wood-fired oven).</p>
+                <p class="mb-4">We're proud to be part of this special place and to share its beauty with our guests.
+                    Wanting to give the restaurant a more sober and elegant feel, the important thing was, however, never to change its character from what it had been since 1996. "It was a sensation at the time and quickly became a reference in Aveiro's restaurant scene," explains the entrepreneur. "It is this image that we want to recover with the renovations and the hiring of a completely renewed team."
+
+The project is not yet complete, but, by trying to be closed for the shortest time possible, it is already operational — and the changes are noticeable. With the aim of "maintaining the essence of La Mamaroma, but better in every aspect," the new management wanted to focus on Italian cuisine.
+
+“The foundation was based on Italian and Belgian/French cuisine, influenced by its founder, Alain Thiart, a former Beira-Mar player. Today, the aim is to focus on Italian gastronomy and take advantage of the restaurant's privileged location, equipping it with a bar that does justice to the beautiful terrace overlooking the canals of the Ria de Aveiro,” reveals Miguel.
+
+In this new phase, the idea is to produce everything in-house and authentically. They've even started making even more delicacies, such as bread, which is now kneaded and baked right there at La Mamaroma.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-[black] section-title">Contact Us</h2>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10" data-aos="fade-right">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b95c4] transition duration-300">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b95c4] transition duration-300">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-gray-700 mb-2">Phone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b95c4] transition duration-300">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b95c4] transition duration-300"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary text-white px-8 py-3 rounded-full text-lg font-semibold w-full">Send Message</button>
+                    </form>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg h-full">
+                        <h3 class="text-2xl font-bold mb-6 text-[black]">Visit Us</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <i data-feather="map-pin" class="text-[#3b95c4] mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Address</h4>
+                                    <p class="text-gray-700">Cais do Alboi 21, Aveiro 3810-045 Portugal</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="phone" class="text-[#3b95c4] mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Phone</h4>
+                                    <p class="text-gray-700"> +351 910 580 173</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="mail" class="text-[#3b95c4] mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Email</h4>
+                                    <p class="text-gray-700"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1062756364716562717e647560627179717471737f757c787150777d71797c3e737f7d">[email&#160;protected]</a></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-feather="clock" class="text-[#3b95c4] mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Hours</h4>
+                                    <p class="text-gray-700">Monday - Sunday: 10:00 AM - 11:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12110.17818370558!2d-8.668007128150668!3d40.639925242470085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd239802314d3949%3A0x839df519ca011a1a!2sCais%20do%20Alboi%2021%2C%203810-045%20Aveiro%2C%20Portugal!5e0!3m2!1sen!2sus!4v1775748722345!5m2!1sen!2sus" 
+                                height="200"
+                                width="550"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                class="rounded-lg">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-white" style="background: linear-gradient(135deg, #09611f 0%, #54ab7b 100%);">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold">LAMAMAROMA</h3>
+                    <p class="mt-2 text-gray-200">Authentic Italian Resturant</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/LaMamaroma/" target="_blank" rel="noopener" class="text-gray-200 hover:text-white transition" aria-label="Facebook">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/la_mamaroma/" target="_blank" rel="noopener" class="text-gray-200 hover:text-white transition" aria-label="Instagram">
+                        <i data-feather="instagram"></i>
+                    </a>
+                    <!-- Tripadvisor SVG Icon -->
+                    <a href="https://www.tripadvisor.com/Restaurant_Review-g189140-d4598907-Reviews-La_Mamaroma-Aveiro_Aveiro_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="Tripadvisor" class="hover:text-[#34e0a1] transition flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 32 32">
+                            <circle cx="16" cy="16" r="16" fill="#fff"/>
+                            <g>
+                                <circle cx="11" cy="16" r="4" fill="#fff" stroke="#34e0a1" stroke-width="2"/>
+                                <circle cx="21" cy="16" r="4" fill="#fff" stroke="#34e0a1" stroke-width="2"/>
+                                <circle cx="11" cy="16" r="1.5" fill="#34e0a1"/>
+                                <circle cx="21" cy="16" r="1.5" fill="#34e0a1"/>
+                                <path d="M6 16c2.5-3 7.5-3 10 0 2.5-3 7.5-3 10 0" stroke="#004a69" stroke-width="1.5" fill="none"/>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-[#3d1a10] mt-8 pt-8 text-center text-white">
+                <p>&copy; <span id="current-year">2025</span> LAMAMAROMA. All rights reserved. Designed by EMMY</p> 
+                </p>
+            </div>
+        </div>
+    </footer>
+
+   
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Initialize AOS animation library
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Mobile menu overlay toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenuOverlay.classList.add('active');
+        });
+
+        closeMobileMenu.addEventListener('click', function() {
+            mobileMenuOverlay.classList.remove('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuOverlay.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect with icon color fix
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scroll');
+                navbar.classList.remove('text-white');
+                // Change icon color to #004a69
+                mobileMenuIcon.setAttribute('stroke', '#004a69');
+            } else {
+                navbar.classList.remove('nav-scroll');
+                navbar.classList.add('text-white');
+                // Change icon color to white
+                mobileMenuIcon.setAttribute('stroke', '#fff');
+            }
+        });
+
+        // Set initial icon color
+        document.getElementById('mobileMenuIcon').setAttribute('stroke', '#fff');
+
+        // Initialize Feather Icons (again, after color change)
+        feather.replace();
+
+        
+    </script>
+</body>
+</html>
